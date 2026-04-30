@@ -70,7 +70,7 @@ def Menu():
         else:
             print('Opção invalida, tente novamente')
 
-# Ponto de entrada do sistema
+# Ponto de entrada do sistema!
 Criar_banco()
 
 Logado = False
@@ -78,6 +78,7 @@ while not Logado:
     Logado = Tela_login()
 
 Menu()
+
 
 
 
