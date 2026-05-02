@@ -1,44 +1,47 @@
 from banco import Criar_banco
-from usuarios import Cadastrar_usuario, Listar_usuarios, Atualizar_usuario, Deletar_usuario, Fazer_login
+from usuario_poo import Usuario
 
 
-def Tela_login():
-    print("\n========== BEM VINDO AO SISTEMA ==========")
-    print("1 - Login")
-    print("2 - Cadastrar novo usuário")
-    print("0 - Sair")
-    print("=============================================")
-
-    opcao = input("Escolha uma opção: ")
-
-    if opcao == "1":
-        email = input("Email: ")
-        senha = input("Senha: ")
-        return Fazer_login(email, senha)
-
-    elif opcao == "2":
-        nome = input("Nome: ")
-        email = input("Email: ")
-        senha = input("Senha: ")
-        Cadastrar_usuario(nome, email, senha)
-        return False
-
-    elif opcao == "0":
-        exit()
-
-    else:
-        print("Opção invalida, tente novamente")
-        return False
-
-def Menu():
+def tela_login():
     while True:
-        print("\n======== SISTEMA DE CADASTRO =======")
-        print("1 - Cadastrar usuário")
-        print("2 - Listar usuarios")
-        print("3 - Atualizar usuario")
-        print("4 - Deletar usuario")
+        print("\n====== BEM VINDO AO SISTEMA ======")
+        print("1 - Login")
+        print("2 - Cadastrar usuário")
         print("0 - Sair")
-        print("=======================================")
+        print("====================================")
+
+        opcao = input("Escolha uma opção ")
+
+        if opcao == "1":
+            email = input("Informe o seu e-mail: ")
+            senha = input("Informe a sua senha: ")
+            if Usuario.fazer_login(email, senha):
+                return True
+
+        elif opcao == "2":
+            nome = input("Informe o seu nome: ")
+            email = input("Informe o seu e-mail: ")
+            senha = input("Informe a sua senha: ")
+            novo_usuario = Usuario(nome, email, senha)
+            novo_usuario.cadastrar()
+
+        elif opcao == "0":
+            print("SAINDO DO SISTEMA")
+            exit()
+
+        else:
+            print("Opção inválida! Tente novamente.")
+
+
+def menu():
+    while True:
+        print("====== SISTEMA DE CADASTRO ======")
+        print("1 - Cadastrar usuário")
+        print("2 - Listar usuário")
+        print("3 - Atualizar usuário")
+        print("4 - Deletar usuário")
+        print("0 - Sair")
+        print("=================================")
 
         opcao = input("Escolha uma opção: ")
 
@@ -46,39 +49,38 @@ def Menu():
             nome = input("Nome: ")
             email = input("Email: ")
             senha = input("Senha: ")
-            Cadastrar_usuario(nome, email, senha)
+            novo_usuario = Usuario(nome, email, senha)
+            novo_usuario.cadastrar()
 
         elif opcao == "2":
-            Listar_usuarios()
+            Usuario.listar()
 
         elif opcao == "3":
-            Listar_usuarios()
-            id_usuario = (input("Digite o ID do usuário que deseja atualizar: "))
+            Usuario.listar()
+            id_usuario = int(input("ID do usuário que deseja atualizar: "))
             novo_nome = input("Novo nome: ")
             novo_email = input("Novo email: ")
-            Atualizar_usuario(int(id_usuario), novo_nome, novo_email)
+            usuario_atualizado = Usuario(novo_nome, novo_email, "senha@placeholder")
+            usuario_atualizado.atualizar(id_usuario)
 
         elif opcao == "4":
-            Listar_usuarios()
-            id_usuario = (input("Digite o ID do usuário que deseja deletar: "))
-            Deletar_usuario(int(id_usuario))
+            Usuario.listar()
+            id_usuario = int(input("ID do usuário que deseja deletar: "))
+            Usuario.deletar(id_usuario)
 
         elif opcao == "0":
-            print('Saindo do sistema')
+            print("Saindo do sistema. Até logo")
             break
 
         else:
-            print('Opção invalida, tente novamente')
+            print("Opção inválida! Tente novamente.")
 
-# Ponto de entrada do sistema!
+
+# Ponto de entrada
 Criar_banco()
 
 Logado = False
 while not Logado:
-    Logado = Tela_login()
+    Logado = tela_login()
 
-Menu()
-
-
-
-
+menu()

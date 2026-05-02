@@ -8,8 +8,8 @@ class Usuario:
         self.email = email
         self.senha = senha
 
-    def Cadastrar(self):
-        if not self.Validar_dados():
+    def cadastrar(self):
+        if not self._validar_dados():
             return
 
         conexao = sqlite3.connect("cadastro.db")
@@ -32,7 +32,7 @@ class Usuario:
         conexao.close()
         print(f"Usuário {self.nome} cadastrado com sucesso.")
 
-    def Validar_dados(self):
+    def validar_dados(self):
         if not self.nome.strip():
             print("O nome não pode estar vazio.")
             return False
@@ -54,7 +54,7 @@ class Usuario:
         return True
 
     @classmethod
-    def Listar(cls):
+    def listar(cls):
         conexao = sqlite3.connect("cadastro.db")
         cursor = conexao.cursor()
 
@@ -71,8 +71,8 @@ class Usuario:
             print(f"ID: {usuario[0]} | Nome: {usuario[1]} | Email: {usuario[2]}")
         print("================================\n")
 
-    def Atualizar(self, id_usuario):
-        if not self.Validar_dados():
+    def atualizar(self, id_usuario):
+        if not self.validar_dados():
             return
 
         conexao = sqlite3.connect("cadastro.db")
@@ -93,10 +93,10 @@ class Usuario:
 
         conexao.commit()
         conexao.close()
-        print(f"✅ Usuário {id_usuario} atualizado com sucesso!")
+        print(f"Usuário {id_usuario} atualizado com sucesso!")
 
     @classmethod
-    def Deletar(cls, id_usuario):
+    def deletar(cls, id_usuario):
         conexao = sqlite3.connect("cadastro.db")
         cursor = conexao.cursor()
 
@@ -110,9 +110,28 @@ class Usuario:
 
         conexao.commit()
         conexao.close()
-        print(f"✅ Usuário {id_usuario} removido com sucesso!")
+        print(f"Usuário {id_usuario} removido com sucesso!")
 
+    @classmethod
+    def fazer_login(cls, email, senha):
+        conexao = sqlite3.connect("cadastro.db")
+        cursor = conexao.cursor()
 
-Usuario.Listar()
+        cursor.execute("SELECT * FROM usuarios WHERE email = ?", (email,))
+        usuario = cursor.fetchone()
+        conexao.close()
+
+        if not usuario:
+            print("Email ou senha incorretos.")
+            return False
+
+        senha_correta = bcrypt.checkpw(senha.encode("utf-8"), usuario[3])
+
+        if senha_correta:
+            print(f"Bem vindo, {usuario[1]}!")
+            return True
+        else:
+            print("Email ou senha incorretos.")
+            return False
 
 
