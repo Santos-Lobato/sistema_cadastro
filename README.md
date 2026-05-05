@@ -1,18 +1,21 @@
 # Sistema de Cadastro de Usuários
 
-Sistema desenvolvido em Python com banco de dados SQLite.
+Sistema web desenvolvido em Python com Flask e SQLite.
 
 ## Funcionalidades
-- Cadastro de usuários com validação de dados
+- Autenticação com login e logout
+- Proteção de rotas por sessão
+- Cadastro de usuários com validação
 - Criptografia de senha com bcrypt
-- Sistema de login com autenticação
-- CRUD completo (cadastrar, listar, atualizar, deletar)
+- CRUD completo via interface web
 
 ## Tecnologias
 - Python 3
+- Flask
 - SQLite3
 - bcrypt
 
 ## Como executar
-1. Instale a dependência: pip install bcrypt
-2. Execute: python main.py
+1. Instale as dependências: pip install flask bcrypt
+2. Execute: python app.py
+3. Acesse: http://127.0.0.1:5000
