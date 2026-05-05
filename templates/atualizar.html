@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Atualizar Usuário</title>
+
+</head>
+<body>
+    <h1>Atualizar Usuário</h1>
+
+    {% if erro %}
+        <p style="color: red;">{{ erro }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <label>Novo nome:</label><br>
+        <input type="text" name="nome" required><br><br>
+
+        <label> Novo email:</label><br>
+        <input type="email" name="email" required><br><br>
+
+        <button type="submit">Atualizar</button>
+
+    </form>
+
+    <a href="/usuarios">Voltar</a>
+</body>
+</html>

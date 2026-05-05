@@ -85,7 +85,7 @@ def Validar_dados(nome, email, senha):
     #Valida email
     padrao_email = r"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z]{2,}$"
     if not re.match(padrao_email, email):
-        print("❌ Email inválido. Use um email no formato correto.")
+        print("Email inválido. Use um email no formato correto.")
         return False
 
     if len(senha) < 8:

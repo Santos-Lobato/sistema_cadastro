@@ -1,7 +1,7 @@
 import sqlite3
 
 
-def Criar_banco():
+def criar_banco():
     conexao = sqlite3.connect('cadastro.db')
     cursor = conexao.cursor()
 
@@ -18,6 +18,6 @@ def Criar_banco():
     conexao.close()
     print('Banco criado com sucesso!')
 
-Criar_banco()
+criar_banco()
 
 

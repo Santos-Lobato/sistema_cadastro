@@ -9,8 +9,8 @@ class Usuario:
         self.senha = senha
 
     def cadastrar(self):
-        if not self._validar_dados():
-            return
+        if not self.validar_dados():
+            return False
 
         conexao = sqlite3.connect("cadastro.db")
         cursor = conexao.cursor()
@@ -19,7 +19,7 @@ class Usuario:
         if cursor.fetchone():
             print(f'O email {self.email} já está em uso. Tente outro')
             conexao.close()
-            return
+            return False
 
         senha_hash = bcrypt.hashpw(self.senha.encode("utf-8"), bcrypt.gensalt())
 
@@ -30,7 +30,7 @@ class Usuario:
 
         conexao.commit()
         conexao.close()
-        print(f"Usuário {self.nome} cadastrado com sucesso.")
+        return True
 
     def validar_dados(self):
         if not self.nome.strip():
@@ -134,4 +134,15 @@ class Usuario:
             print("Email ou senha incorretos.")
             return False
 
+
+    @classmethod
+    def listar_web(cls):
+        conexao = sqlite3.connect("cadastro.db")
+        cursor = conexao.cursor()
+
+        cursor.execute("SELECT * FROM usuarios")
+        usuarios = cursor.fetchall()
+
+        conexao.close()
+        return usuarios
 
